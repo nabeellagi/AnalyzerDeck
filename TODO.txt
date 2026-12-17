@@ -1,2 +1,8 @@
-I am making a web server app that runs basic diagnostics like disk, cpu, ram usage things like that as well as managing ports and server!
-I don't know the exact thing I am going to be making yet for reasons such as not knowing what Powershell is really capable off.
+1. Diagnostics page real time 
+    - CPU, RAM and Network usage percentage
+    - Observe pagingfile, how many SSD storage used because of RAM
+    - Top 5-10 apps that uses the most CPU and RAM
+        - Kill entire app tree
+        - Select group
+    - Thermal throttling and components temmp
+    - Battery Health & Wear Level (For Laptop, if null or undetected return a message u might be using pc!)

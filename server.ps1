@@ -34,6 +34,7 @@ try {
         Invoke-Route $task.GetAwaiter().GetResult() $routes
     }
 } finally {
+    Get-Job -ErrorAction SilentlyContinue | Remove-Job -Force
     $listener.Close()
     Write-Host "`nServer stopped!" -ForegroundColor Yellow
 }

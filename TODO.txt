@@ -6,3 +6,7 @@
         - Select group
     - Thermal throttling and components temmp
     - Battery Health & Wear Level (For Laptop, if null or undetected return a message u might be using pc!)
+
+2. SSD Health Analyzer
+
+3. Crash Logs

@@ -36,3 +36,8 @@ function Invoke-Route($Context, $Routes) {
         $res.Close()
     } catch { $res.Abort() }
 }
+
+function Read-JsonBody($Request) {
+    $text = [IO.StreamReader]::new($Request.InputStream, $Request.ContentEncoding).ReadToEnd()
+    if ($text) { $text | ConvertFrom-Json }
+}

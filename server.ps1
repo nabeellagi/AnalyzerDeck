@@ -1,4 +1,12 @@
-. "$PSScriptRoot\admin-access.ps1" -TargetScript $PSCommandPath
+. "$PSScriptRoot\admin-access.ps1"
+if (-not (Assert-Admin $PSCommandPath)) { exit }   # the unelevated copy stops here
+
+$mutex = [Threading.Mutex]::new($false, 'Global\AnalyzerDeckServer')
+try { $owned = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $owned = $true }
+if (-not $owned) {
+    Write-Host "AnalyzerDeck is already running. Close that window first." -ForegroundColor Red
+    exit
+}
 
 Get-ChildItem "$PSScriptRoot\lib\*.ps1" | ForEach-Object { . $_.FullName }
 
@@ -26,6 +34,7 @@ while ($true) {
 }
 Write-Host "Server is running at http://localhost:$port/ (Ctrl+C to stop)" -ForegroundColor Cyan
 Write-Host "API token: $AppToken" -ForegroundColor Cyan
+Show-QrCode "http://localhost:$port/"
 
 try {
     while ($listener.IsListening) {
@@ -36,5 +45,6 @@ try {
 } finally {
     Get-Job -ErrorAction SilentlyContinue | Remove-Job -Force
     $listener.Close()
+    $mutex.ReleaseMutex()
     Write-Host "`nServer stopped!" -ForegroundColor Yellow
 }

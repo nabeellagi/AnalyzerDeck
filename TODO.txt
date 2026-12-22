@@ -10,3 +10,5 @@
 2. SSD Health Analyzer
 
 3. Crash Logs
+
+4. Fix bug where it spawns two server??

@@ -6,9 +6,13 @@
         - Select group
     - Thermal throttling and components temmp
     - Battery Health & Wear Level (For Laptop, if null or undetected return a message u might be using pc!)
+DONE
 
 2. SSD Health Analyzer
+NOT YET
 
 3. Crash Logs
+DONE
 
 4. Fix bug where it spawns two server??
+DONE

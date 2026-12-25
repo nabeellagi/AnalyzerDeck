@@ -16,7 +16,7 @@ function New-Result($Body, [int]$Status = 200, [string]$Type = "application/json
 function Invoke-Route($Context, $Routes) {
     $req = $Context.Request; $res = $Context.Response
     $key = "$($req.HttpMethod) $($req.Url.AbsolutePath)"
-    Write-Host $key -ForegroundColor Gray
+    $clock = [Diagnostics.Stopwatch]::StartNew(); $err = $null
     try {
         if (-not $Routes.ContainsKey($key)) { $result = New-Result @{ error = "Route '$key' not found" } 404 }
         elseif ($req.HttpMethod -ne "GET" -and $req.Headers["X-Token"] -ne $AppToken) {
@@ -24,9 +24,11 @@ function Invoke-Route($Context, $Routes) {
         }
         else { $result = & $Routes[$key] $req $res }
     } catch {
-        Write-Host "$key failed: $($_.Exception.Message)" -ForegroundColor Red
-        $result = New-Result @{ error = $_.Exception.Message } 500
+        $err = $_.Exception.Message
+        $result = New-Result @{ error = $err } 500
     }
+    Write-RequestLog $req.HttpMethod $req.Url.AbsolutePath $result.StatusCode $clock.ElapsedMilliseconds
+    if ($err) { Write-Host ("  " + (Paint "         ^ $err" $script:C.red)) }
     try {
         $buffer = [Text.Encoding]::UTF8.GetBytes($result.Body)
         $res.StatusCode = $result.StatusCode

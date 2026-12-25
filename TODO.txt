@@ -9,7 +9,7 @@
 DONE
 
 2. SSD Health Analyzer
-NOT YET
+DONE
 
 3. Crash Logs
 DONE
